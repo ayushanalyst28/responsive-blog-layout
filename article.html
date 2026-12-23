@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Journal - Article</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Daily Journal</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html">Articles</a>
+    </nav>
+</header>
+
+<main class="layout">
+    <div class="article-page">
+
+        <article class="article-content">
+            <span class="tag" id="article-category"></span>
+            <h1 id="article-title"></h1>
+            <p class="article-meta">By Daily Journal | December 2026</p>
+            <div class="article-image" id="article-image"></div>
+            <div class="text" id="article-text"></div>
+        </article>
+
+        <aside class="sidebar">
+            <h2>About This Blog</h2>
+            <p>Daily Journal shares articles about technology, education, lifestyle and everyday experiences.</p>
+
+            <h2>Related Articles</h2>
+            <ul id="related-articles"></ul>
+        </aside>
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Daily Journal. All rights reserved.</p>
+</footer>
+
+<script>
+const articles = [
+    {
+        id: 0,
+        title: "The Future of Technology in Everyday Life",
+        category: "Technology",
+        image: "Technology and Everyday Life",
+        paragraphs: [
+            ["Technology in Everyday Life", "Technology has become an important part of our everyday lives. From smartphones to computers, digital tools help people complete their daily activities more easily."],
+            ["Technology in Education", "Online classes, digital libraries and educational platforms provide access to information from different parts of the world."],
+            ["Looking Ahead", "Technology continues to develop and create new opportunities. Learning to use digital tools effectively can help people adapt to the modern world."]
+        ]
+    },
+    {
+        id: 1,
+        title: "How AI is Changing Our World",
+        category: "Technology",
+        image: "Artificial Intelligence",
+        paragraphs: [
+            ["Introduction", "Artificial Intelligence is becoming an important part of modern technology. It allows computers to perform tasks that normally require human intelligence."],
+            ["Everyday Applications", "AI is used in voice assistants, recommendations, language translation and many other digital services."],
+            ["The Future of AI", "AI continues to develop and may help improve education, healthcare and different industries."]
+        ]
+    },
+    {
+        id: 2,
+        title: "Simple Habits for Better Living",
+        category: "Lifestyle",
+        image: "Healthy Lifestyle",
+        paragraphs: [
+            ["Introduction", "Good daily habits can improve the quality of life. Small positive changes can make everyday routines more organised."],
+            ["Building Good Habits", "Following a regular schedule, staying active and making time for personal activities can help maintain balance."],
+            ["Consistency Matters", "Maintaining simple habits consistently can support a healthier and more productive lifestyle."]
+        ]
+    },
+    {
+        id: 3,
+        title: "Learning Skills for the Future",
+        category: "Education",
+        image: "Learning and Education",
+        paragraphs: [
+            ["Introduction", "Learning new skills is important in a world where technology and industries continue to change."],
+            ["Importance of Digital Skills", "Computer knowledge, communication and problem-solving skills can help students prepare for future opportunities."],
+            ["Continuous Learning", "Reading, practising and exploring new subjects can help people improve their knowledge over time."]
+        ]
+    },
+    {
+        id: 4,
+        title: "Exploring New Places",
+        category: "Travel",
+        image: "Travel and Exploration",
+        paragraphs: [
+            ["Introduction", "Travelling allows people to discover new places, cultures and experiences."],
+            ["Benefits of Travel", "Visiting different locations can provide opportunities to learn about traditions, food and local communities."],
+            ["Making Memories", "Exploring new destinations can create memorable experiences and a fresh perspective on life."]
+        ]
+    },
+    {
+        id: 5,
+        title: "Building a Healthy Routine",
+        category: "Health",
+        image: "Healthy Daily Routine",
+        paragraphs: [
+            ["Introduction", "A balanced daily routine can help people manage their personal and professional responsibilities."],
+            ["Daily Activities", "Regular physical activity, proper rest and balanced meals are important parts of a healthy routine."],
+            ["Stay Consistent", "Following a manageable routine and maintaining consistency can support overall well-being."]
+        ]
+    }
+];
+
+const params = new URLSearchParams(window.location.search);
+const id = Number(params.get("id"));
+const article = articles.find(item => item.id === id) || articles[0];
+
+document.title = article.title + " - Daily Journal";
+
+document.getElementById("article-category").textContent = article.category;
+document.getElementById("article-title").textContent = article.title;
+document.getElementById("article-image").textContent = article.image;
+
+const articleText = document.getElementById("article-text");
+
+article.paragraphs.forEach(section => {
+    const heading = document.createElement("h2");
+    heading.textContent = section[0];
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = section[1];
+
+    articleText.appendChild(heading);
+    articleText.appendChild(paragraph);
+});
+
+const related = document.getElementById("related-articles");
+
+articles.filter(item => item.id !== article.id).forEach(item => {
+    const li = document.createElement("li");
+    const link = document.createElement("a");
+
+    link.href = "article.html?id=" + item.id;
+    link.textContent = item.title;
+
+    li.appendChild(link);
+    related.appendChild(li);
+});
+</script>
+
+</body>
+</html>
